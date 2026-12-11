@@ -1,0 +1,73 @@
+{
+  "hotel": {
+    "name": "Irbis",
+    "email": "",
+    "phone": "",
+    "map_url": "",
+    "about_en": "Irbis is a 74-room hotel: from cozy standard rooms to spacious family suites and top-category rooms.",
+    "about_ru": "Irbis — отель на 74 номера: от уютных стандартных номеров до просторных семейных люксов и номеров высшей категории.",
+    "currency": "KGS",
+    "whatsapp": "",
+    "address_en": "",
+    "address_ru": "",
+    "tagline_en": "A calm stay in a warm atmosphere",
+    "tagline_ru": "Спокойный отдых в тёплой атмосфере",
+    "check_in_time": "14:00",
+    "instagram_url": "",
+    "check_out_time": "12:00"
+  },
+  "room_types": [
+    {
+      "code": "standard",
+      "photos": [],
+      "area_m2": null,
+      "name_en": "Standard",
+      "name_ru": "Стандарт",
+      "capacity": 2,
+      "base_price": 4000.00,
+      "amenities_en": ["Wi-Fi", "TV", "Private bathroom", "Linen and towels"],
+      "amenities_ru": ["Wi-Fi", "Телевизор", "Санузел в номере", "Постельное бельё и полотенца"],
+      "description_en": "A cozy room for one or two guests.",
+      "description_ru": "Уютный номер для одного или двоих гостей."
+    },
+    {
+      "code": "lux",
+      "photos": [],
+      "area_m2": null,
+      "name_en": "Lux",
+      "name_ru": "Люкс",
+      "capacity": 3,
+      "base_price": 6000.00,
+      "amenities_en": ["Wi-Fi", "TV", "Private bathroom", "Linen and towels"],
+      "amenities_ru": ["Wi-Fi", "Телевизор", "Санузел в номере", "Постельное бельё и полотенца"],
+      "description_en": "A spacious room with a higher level of comfort.",
+      "description_ru": "Просторный номер повышенной комфортности."
+    },
+    {
+      "code": "family_lux",
+      "photos": [],
+      "area_m2": null,
+      "name_en": "Family Lux",
+      "name_ru": "Семейный люкс",
+      "capacity": 4,
+      "base_price": 8000.00,
+      "amenities_en": ["Wi-Fi", "TV", "Private bathroom", "Linen and towels"],
+      "amenities_ru": ["Wi-Fi", "Телевизор", "Санузел в номере", "Постельное бельё и полотенца"],
+      "description_en": "A room for a family or a small group.",
+      "description_ru": "Номер для семьи или небольшой компании."
+    },
+    {
+      "code": "penta_lux",
+      "photos": [],
+      "area_m2": null,
+      "name_en": "Penta Lux",
+      "name_ru": "Пента-люкс",
+      "capacity": 2,
+      "base_price": 8500.00,
+      "amenities_en": ["Wi-Fi", "TV", "Private bathroom", "Linen and towels"],
+      "amenities_ru": ["Wi-Fi", "Телевизор", "Санузел в номере", "Постельное бельё и полотенца"],
+      "description_en": "The top-category room of our hotel.",
+      "description_ru": "Номер высшей категории нашего отеля."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "irbis-hotel",
+  "private": true,
+  "type": "module",
+  "description": "Сайт отеля Irbis и CRM. Сборка сайта: node tools/build-site.mjs"
+}
