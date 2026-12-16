@@ -8,7 +8,7 @@
 :root {
   --snow: #E9EEF1; --paper: #F4F7F8; --card: #FFFFFF; --line: #D3DCE1; --line-2: #E3EAEE;
   --ink: #1D2B36; --ink-2: #485A67; --glacier: #3F6679;
-  --lamp: #E2A33A; --lamp-d: #D4932A; --bad: #AE3B35;
+  --lamp: #B5803A; --lamp-d: #C28C41; --on-lamp: #1A1714; --bad: #AE3B35;   /* бронза логотипа; при наведении чуть светлее, чтобы текст на кнопке оставался контрастным (5,2:1 и 6,1:1) */
   --f-disp: "Bitter", Georgia, "Times New Roman", serif;
   --f-ui: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --gutter: 24px;
@@ -69,11 +69,11 @@ a { color: inherit; text-underline-offset: 3px; }
 .err:empty { display: none; }
 .note { color: var(--ink-2); font-size: 13px; line-height: 1.45; margin-top: 12px; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 10px; border: 1px solid transparent; background: var(--lamp); color: var(--ink); font: 600 16px/1 var(--f-ui); cursor: pointer; text-decoration: none; transition: background-color .15s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 10px; border: 1px solid transparent; background: var(--lamp); color: var(--on-lamp); font: 600 16px/1 var(--f-ui); cursor: pointer; text-decoration: none; transition: background-color .15s; }
 .btn:hover { background: var(--lamp-d); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.btn.ghost { background: transparent; border-color: #8FA2AE; }
+.btn.ghost { background: transparent; border-color: #8FA2AE; color: var(--ink); }
 .btn.ghost:hover { background: rgba(29, 43, 54, .06); }
 .btn.big { width: 100%; min-height: 54px; font-size: 17px; }
 .btn[aria-busy="true"] { opacity: .65; cursor: progress; }

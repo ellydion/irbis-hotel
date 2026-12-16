@@ -1,4 +1,4 @@
-/* Irbis CRM — стили. Палитра взята у снежного барса: холодный снег, дымчатый мех, сланцевая тень, тёплая лампа. */
+/* Irbis CRM — стили. Палитра взята у снежного барса: холодный снег, дымчатый мех, сланцевая тень; акцент — бронза из логотипа. */
 
 @font-face { font-family: "Fira Sans"; src: url("../fonts/fira-light.woff") format("woff"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "Fira Sans"; src: url("../fonts/fira-regular.woff") format("woff"); font-weight: 400; font-display: swap; }
@@ -17,9 +17,10 @@
   --ink-3: #66778A;
   --glacier: #3F6679;
   --glacier-bg: #DCE8EE;
-  --lamp: #E2A33A;
-  --lamp-d: #CC8E24;
-  --lamp-bg: #FBF0D8;
+  --lamp: #B5803A;        /* бронза логотипа */
+  --lamp-d: #C28C41;      /* наведение: чуть светлее, чтобы текст на кнопке оставался контрастным */
+  --lamp-bg: #F5ECDF;
+  --on-lamp: #1A1714;     /* текст на бронзе: контраст 5,2:1 */
   --ok: #2B7352;
   --ok-bg: #DCF0E5;
   --warn: #8F5A07;
@@ -73,7 +74,7 @@ a { color: var(--glacier); }
   display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 8px; color: #C9D6DD; text-decoration: none; font-weight: 400;
 }
 .nav a:hover { background: rgba(255, 255, 255, .07); color: #fff; }
-.nav a[aria-current="page"] { background: rgba(226, 163, 58, .16); color: #fff; box-shadow: inset 3px 0 0 var(--lamp); }
+.nav a[aria-current="page"] { background: rgba(181, 128, 58, .22); color: #fff; box-shadow: inset 3px 0 0 var(--lamp); }
 .nav .badge { margin-left: auto; }
 .nav hr { border: 0; border-top: 1px solid rgba(255, 255, 255, .1); margin: 8px 6px; width: calc(100% - 12px); }
 .side-foot { margin-top: auto; padding: 10px 8px 0; border-top: 1px solid rgba(255, 255, 255, .1); display: flex; flex-direction: column; gap: 8px; }
@@ -126,7 +127,7 @@ a { color: var(--glacier); }
 .btn[disabled] { opacity: .55; cursor: default; transform: none; }
 .btn[aria-busy="true"] { position: relative; color: transparent; }
 .btn[aria-busy="true"]::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink); border-right-color: transparent; animation: spin .7s linear infinite; }
-.btn-primary { background: var(--lamp); border-color: var(--lamp); color: var(--ink); }
+.btn-primary { background: var(--lamp); border-color: var(--lamp); color: var(--on-lamp); }
 .btn-primary:hover { background: var(--lamp-d); border-color: var(--lamp-d); }
 .btn-dark { background: var(--ink); border-color: var(--ink); color: #fff; }
 .btn-dark:hover { background: #2A3B49; border-color: #2A3B49; }
@@ -202,8 +203,8 @@ a.kpi:hover { border-color: #B6C4CC; }
 .chip.hk-clean { background: var(--ok-bg); color: var(--ok); }
 .chip.hk-dirty { background: var(--warn-bg); color: var(--warn); }
 .chip.hk-cleaning { background: var(--glacier-bg); color: #25495A; }
-.chip.new { background: var(--lamp); color: var(--ink); }
-.badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--lamp); color: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chip.new { background: var(--lamp); color: var(--on-lamp); }
+.badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--lamp); color: var(--on-lamp); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .badge:empty { display: none; }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
 .dot.ok { background: #3E9A6E; } .dot.warn { background: #D9962B; } .dot.info { background: #4F86A0; } .dot.bad { background: #C4524B; }
@@ -335,7 +336,7 @@ dialog.modal::backdrop { background: rgba(21, 33, 42, .5); }
 .c-shades { position: absolute; z-index: 0; left: var(--label-w); top: 0; bottom: 0; width: calc(var(--days) * var(--day-w)); pointer-events: none; }
 .c-shade { position: absolute; top: 0; bottom: 0; left: calc(var(--i) * var(--day-w)); width: var(--day-w); }
 .c-shade.we { background: rgba(160, 74, 68, .05); }
-.c-shade.today { background: rgba(226, 163, 58, .17); box-shadow: inset 1px 0 0 rgba(204, 142, 36, .55), inset -1px 0 0 rgba(204, 142, 36, .55); }
+.c-shade.today { background: rgba(181, 128, 58, .16); box-shadow: inset 1px 0 0 rgba(165, 114, 47, .5), inset -1px 0 0 rgba(165, 114, 47, .5); }
 .bar {
   position: absolute; z-index: 2; top: 4px; bottom: 4px; left: calc(var(--l) * var(--day-w) + 1px); width: calc(var(--n) * var(--day-w) - 2px);
   border-radius: 6px; padding: 0 7px; display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 500; color: #fff; text-decoration: none;

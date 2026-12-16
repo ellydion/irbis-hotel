@@ -173,7 +173,7 @@ function buildShell() {
           <div class="me"><span class="avatar" aria-hidden="true">${initials(s.full_name)}</span><span class="who"><b class="trunc">${s.full_name}</b><span>${ROLE[s.role]}</span></span></div>
           <button class="link" data-act="password">${icon('key', 16)} Сменить пароль</button>
           <button class="link" data-act="logout">${icon('logout', 16)} Выйти</button>
-          ${S.demo ? html`<span style="font-size:12px;color:var(--lamp)">Демо-режим</span>` : ''}
+          ${S.demo ? html`<span style="font-size:12px;color:var(--lamp-d)">Демо-режим</span>` : ''}
         </div>
       </aside>
       <div class="main">
