@@ -5,16 +5,18 @@ import { CONFIG } from './config.js';
 
 // ---------- безопасный HTML ----------
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
+// Синтаксис здесь и в main.js сознательно «старый» (без ?. и ??, catch с переменной): встроенные браузеры телевизоров
+// на Chromium 61-79 понимают модули, но не новые операторы, и иначе весь скрипт у них не запускается.
+export const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ESC[c]);
 class Raw { constructor(s) { this.s = s; } toString() { return this.s; } }
-export const raw = (s) => new Raw(String(s ?? ''));
+export const raw = (s) => new Raw(String(s == null ? '' : s));
 const frag = (v) => (v instanceof Raw ? v.s : Array.isArray(v) ? v.map(frag).join('') : v == null || v === false ? '' : esc(v));
 export function html(strings, ...vals) {
   let out = strings[0];
   for (let i = 0; i < vals.length; i++) out += frag(vals[i]) + strings[i + 1];
   return new Raw(out);
 }
-export const str = (r) => (r instanceof Raw ? r.s : String(r ?? ''));
+export const str = (r) => (r instanceof Raw ? r.s : String(r == null ? '' : r));
 
 // короткий отпечаток строки: чтобы не перерисовывать то, что не изменилось
 export function sig(s) {
@@ -31,7 +33,7 @@ const isHttps = (u) => /^https:\/\/[^\s"'<>]+$/i.test(u);
 const okPhoto = (u) => isHttps(u) || /^\/[A-Za-z0-9._~\-/%]+$/.test(u);
 
 export function intlDigits(phone) {
-  const d = String(phone ?? '').replace(/\D/g, '');
+  const d = String(phone == null ? '' : phone).replace(/\D/g, '');
   if (!d) return '';
   if (String(phone).trim().startsWith('+')) return d;
   if (d.startsWith('00')) return d.slice(2);
@@ -40,7 +42,7 @@ export function intlDigits(phone) {
 }
 
 export function normalize(data) {
-  const h = data?.hotel && typeof data.hotel === 'object' ? data.hotel : {};
+  const h = data && data.hotel && typeof data.hotel === 'object' ? data.hotel : {};
   const hotel = {
     name: s(h.name, 60) || 'Irbis',
     tagline_ru: s(h.tagline_ru, 200), tagline_en: s(h.tagline_en, 200),
@@ -54,17 +56,20 @@ export function normalize(data) {
     currency: /^[A-Z]{3}$/.test(s(h.currency, 8)) ? s(h.currency, 8) : 'KGS',
   };
   const list = (v, n) => (Array.isArray(v) ? v.map((x) => s(x, 80)).filter(Boolean).slice(0, n) : []);
-  const types = (Array.isArray(data?.room_types) ? data.room_types : [])
-    .map((t) => ({
-      code: /^[a-z0-9_]{1,40}$/.test(s(t?.code, 40)) ? s(t.code, 40) : '',
-      name_ru: s(t?.name_ru, 80), name_en: s(t?.name_en, 80),
-      description_ru: s(t?.description_ru, 1200), description_en: s(t?.description_en, 1200),
-      amenities_ru: list(t?.amenities_ru, 30), amenities_en: list(t?.amenities_en, 30),
-      capacity: Number.isInteger(Number(t?.capacity)) ? Math.min(12, Math.max(1, Number(t.capacity))) : 2,
-      area_m2: Number(t?.area_m2) > 0 ? Math.round(Number(t.area_m2) * 10) / 10 : null,
-      base_price: Number(t?.base_price) >= 0 ? Number(t.base_price) : 0,
-      photos: Array.isArray(t?.photos) ? t.photos.map((u) => s(u, 600)).filter(okPhoto).slice(0, 8) : [],
-    }))
+  const types = (Array.isArray(data && data.room_types) ? data.room_types : [])
+    .map((row) => {
+      const t = row && typeof row === 'object' ? row : {};
+      return {
+        code: /^[a-z0-9_]{1,40}$/.test(s(t.code, 40)) ? s(t.code, 40) : '',
+        name_ru: s(t.name_ru, 80), name_en: s(t.name_en, 80),
+        description_ru: s(t.description_ru, 1200), description_en: s(t.description_en, 1200),
+        amenities_ru: list(t.amenities_ru, 30), amenities_en: list(t.amenities_en, 30),
+        capacity: Number.isInteger(Number(t.capacity)) ? Math.min(12, Math.max(1, Number(t.capacity))) : 2,
+        area_m2: Number(t.area_m2) > 0 ? Math.round(Number(t.area_m2) * 10) / 10 : null,
+        base_price: Number(t.base_price) >= 0 ? Number(t.base_price) : 0,
+        photos: Array.isArray(t.photos) ? t.photos.map((u) => s(u, 600)).filter(okPhoto).slice(0, 8) : [],
+      };
+    })
     .filter((t) => t.code && (t.name_ru || t.name_en));
   return { hotel, types };
 }
@@ -168,7 +173,7 @@ function igLabel(u) {
     const host = x.hostname.replace(/^www\./, '');
     const seg = x.pathname.split('/').filter(Boolean)[0];
     return host === 'instagram.com' && seg ? `@${seg}` : host + x.pathname.replace(/\/$/, '');
-  } catch { return u; }
+  } catch (_) { return u; }
 }
 
 export function renderContacts(lang, site) {
@@ -239,5 +244,5 @@ export function formatRange(lang, a, b) {
   const t = L(lang);
   const d = (x) => new Date(`${x}T00:00:00Z`);
   const f = new Intl.DateTimeFormat(t.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  try { return f.formatRange(d(a), d(b)); } catch { return `${a} — ${b}`; }
+  try { return f.formatRange(d(a), d(b)); } catch (_) { return `${a} — ${b}`; }
 }

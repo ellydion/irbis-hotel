@@ -18,14 +18,15 @@ function headers() {
   return h;
 }
 async function rpc(name, args, timeoutMs) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  // AbortController есть с Chromium 66; в более старых браузерах телевизоров запрос идёт без принудительного обрыва по времени
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = setTimeout(() => { if (ctl) ctl.abort(); }, timeoutMs);
   try {
     const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${name}`, {
-      method: 'POST', headers: headers(), body: JSON.stringify(args), signal: ctl.signal, cache: 'no-store',
+      method: 'POST', headers: headers(), body: JSON.stringify(args), signal: ctl ? ctl.signal : undefined, cache: 'no-store',
     });
     let body = null;
-    try { body = await res.json(); } catch { /* пустой ответ */ }
+    try { body = await res.json(); } catch (_) { /* пустой ответ */ }
     return { ok: res.ok, status: res.status, body };
   } finally { clearTimeout(timer); }
 }
@@ -50,7 +51,7 @@ function paint(site) {
   }
   const ld = $('#ld');
   if (ld) {
-    try { ld.textContent = jsonLd(LANG, site, new URL(JSON.parse(ld.textContent).url).origin); } catch { /* оставляем как есть */ }
+    try { ld.textContent = jsonLd(LANG, site, new URL(JSON.parse(ld.textContent).url).origin); } catch (_) { /* оставляем как есть */ }
   }
 }
 async function hydrate() {
@@ -60,7 +61,7 @@ async function hydrate() {
     const site = normalize(r.body);
     if (!site.types.length && !r.body.room_types) return;
     paint(site);
-  } catch { /* без связи остаётся то, что собрано при публикации */ }
+  } catch (_) { /* без связи остаётся то, что собрано при публикации */ }
 }
 
 // ---------- даты ----------
@@ -198,7 +199,7 @@ async function onSubmit(ev) {
     if (code === 'rate_limited') errBox.textContent = t.err.rate;
     else if (SERVER_ERRORS[code]) showErrors({ [SERVER_ERRORS[code][0]]: SERVER_ERRORS[code][1] });
     else errBox.textContent = t.err.server;
-  } catch {
+  } catch (_) {
     errBox.textContent = t.err.network;
   } finally {
     setBusy(false);
@@ -261,7 +262,7 @@ function showPhoto(i) {
 }
 function openPhotos(btn) {
   let list = [];
-  try { list = JSON.parse(btn.dataset.photos || '[]'); } catch { list = []; }
+  try { list = JSON.parse(btn.dataset.photos || '[]'); } catch (_) { list = []; }
   photos = Array.isArray(list) ? list.filter(safeUrl).slice(0, 8) : [];
   if (!photos.length) return;
   if (typeof dlg.showModal !== 'function') { window.open(photos[0], '_blank', 'noopener'); return; }
