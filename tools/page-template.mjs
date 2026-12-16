@@ -1,7 +1,7 @@
 // Каркас страницы сайта. Используется только при сборке (tools/build-site.mjs);
 // в браузер не попадает. Изменяемые из базы части размечены data-slot и рисуются функциями из site/js/render.js.
 import { T } from '../site/js/i18n.js';
-import { SLOTS, html, esc, str, sig, description, jsonLd, nameSize } from '../site/js/render.js';
+import { SLOTS, html, esc, str, sig, description, jsonLd } from '../site/js/render.js';
 
 const slot = (lang, site, name) => {
   const out = str(SLOTS[name](lang, site));
@@ -35,7 +35,8 @@ export function renderDocument(lang, site, { origin, ver }) {
 <link rel="alternate" hreflang="ru" href="${origin}/">
 <link rel="alternate" hreflang="en" href="${origin}/en/">
 <link rel="alternate" hreflang="x-default" href="${origin}/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(name)}">
@@ -48,6 +49,7 @@ export function renderDocument(lang, site, { origin, ver }) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/logo.png" as="image" fetchpriority="high">
 <link rel="preload" href="/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/fira-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v=${ver.css}">
@@ -61,7 +63,7 @@ export function renderDocument(lang, site, { origin, ver }) {
 <section class="hero" aria-labelledby="h1">
   <div class="wrap hero-in">
     <div class="hero-title">
-      <h1 id="h1" class="word" data-slot="name" data-sig="${nm.sig}" data-len="${nameSize(name)}">${nm.out}</h1>
+      <h1 id="h1" class="word" data-slot="name" data-sig="${nm.sig}">${nm.out}</h1>
       <p class="tagline" data-slot="tagline" data-sig="${tag.sig}">${tag.out}</p>
     </div>
     <div class="book" id="book">

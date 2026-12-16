@@ -60,12 +60,15 @@ write('404.html', `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>404: ${esc(name)}</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.css?v=${ver.css}">
 </head>
 <body>
 <main class="nf-page">
   <div class="nf-box">
+    <a href="/" aria-label="${esc(name)}"><img class="nf-logo" src="/assets/logo.png" alt="" width="1280" height="534"></a>
     <p class="nf-code">404</p>
     <h1>Страницы нет</h1>
     <p>Возможно, ссылка устарела или в ней опечатка.</p>

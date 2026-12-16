@@ -93,8 +93,8 @@ with sync_playwright() as pw:
     p.screenshot(path=SHOTS + 'site-contacts-d.png', full_page=True)
     e.site['hotel']['name'] = 'Irbis Mountain Hotel'
     e.open()
-    check('название отеля обновилось в заголовке', p.inner_text('#h1') == 'Irbis Mountain Hotel', p.inner_text('#h1'))
-    check('длинное название — мельче', p.get_attribute('#h1', 'data-len') == 'xl')
+    check('название отеля обновилось в заголовке (alt логотипа)', p.get_attribute('#h1 img.hero-logo', 'alt') == 'Irbis Mountain Hotel', p.inner_html('#h1'))
+    check('логотип остаётся в заголовке один', p.locator('#h1 img.hero-logo').count() == 1)
     check('длинное название не ломает ширину', p.evaluate('document.documentElement.scrollWidth') <= 1280)
     p.screenshot(path=SHOTS + 'site-longname-d.png')
 

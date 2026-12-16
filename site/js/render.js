@@ -82,15 +82,15 @@ export function hasContacts(hotel, lang = 'ru') {
 const telHref = (phone) => (intlDigits(phone) ? `tel:+${intlDigits(phone)}` : '');
 const waHref = (phone) => (intlDigits(phone) ? `https://wa.me/${intlDigits(phone)}` : '');
 
-// знак отеля: кольцо из пяти пятен (tools/make_brand.py)
-const MARK = '<svg class="mark" viewBox="0 0 64 64" width="30" height="30" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M28.01 9.35A23 23 0 0 1 37.56 9.68" stroke-width="11"/><path d="M50.20 18.77A22.5 22.5 0 0 1 54.16 35.91" stroke-width="12"/><path d="M47.11 50.00A23.5 23.5 0 0 1 37.69 54.80" stroke-width="10.5"/><path d="M22.14 52.22A22.5 22.5 0 0 1 11.45 41.15" stroke-width="11.5"/><path d="M9.89 25.66A23 23 0 0 1 14.38 17.22" stroke-width="10"/></svg>';
+// Логотип: полный (assets/logo.png) и знак — золотая буква B с барсом (assets/logo-mark.png).
+// Файлы делает tools/make_logo_assets.py из tools/brand/irbis-logo.png.
 
 // ---------- части страницы ----------
 export function renderTop(lang, site) {
   const t = L(lang); const h = site.hotel;
   const tel = telHref(h.phone);
   return html`
-    <a class="brand" href="${t.path}" aria-label="${h.name}">${raw(MARK)}</a>
+    <a class="brand" href="${t.path}" aria-label="${h.name}"><img class="brand-mark" src="/assets/logo-mark.png" alt="" width="44" height="44" decoding="async"></a>
     <nav class="links" aria-label="${t.nav.label}">
       <a href="#rooms">${t.nav.rooms}</a>
       <a href="#how">${t.nav.how}</a>
@@ -103,8 +103,8 @@ export function renderTop(lang, site) {
     </div>`;
 }
 
-export const nameSize = (name) => (name.length > 16 ? 'xl' : name.length > 8 ? 'l' : 's');
-export function renderName(lang, site) { return html`${site.hotel.name}`; }
+// Заголовок первого экрана — логотип; название отеля из базы остаётся его текстовым описанием (alt) для поиска и экранных дикторов.
+export function renderName(lang, site) { return html`<img class="hero-logo" src="/assets/logo.png" alt="${site.hotel.name}" width="1280" height="534" decoding="async" fetchpriority="high">`; }
 
 export function renderTagline(lang, site) {
   const tg = pick(lang, site.hotel.tagline_ru, site.hotel.tagline_en);
@@ -222,7 +222,7 @@ export function jsonLd(lang, site, origin) {
   const o = {
     '@context': 'https://schema.org', '@type': 'Hotel', name: h.name,
     description: description(lang, site), url: `${origin}${L(lang).path}`, inLanguage: lang,
-    image: `${origin}/assets/og.jpg`,
+    image: `${origin}/assets/og.jpg`, logo: `${origin}/assets/logo.png`,
     checkinTime: h.check_in_time, checkoutTime: h.check_out_time,
   };
   if (h.phone) o.telephone = `+${intlDigits(h.phone)}`;

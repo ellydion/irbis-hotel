@@ -28,6 +28,7 @@ a { color: inherit; text-underline-offset: 3px; }
 /* ---------- шапка ---------- */
 .top { position: absolute; inset: 0 0 auto 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px max(var(--gutter), calc((100% - 1180px) / 2)); }
 .brand { color: var(--ink); display: inline-flex; padding: 4px; margin: -4px; border-radius: 8px; }
+.brand-mark { display: block; width: 44px; height: 44px; }
 .links { display: flex; gap: 28px; margin-left: auto; }
 .links a, .tel { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--ink-2); padding: 6px 0; }
 .links a:hover, .tel:hover { color: var(--ink); text-decoration: underline; }
@@ -40,10 +41,11 @@ a { color: inherit; text-underline-offset: 3px; }
 .hero { position: relative; isolation: isolate; padding: 128px 0 88px; min-height: min(100svh, 860px); display: flex; align-items: center; background: var(--snow) url("/assets/coat.svg") center / cover no-repeat; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 140px; background: linear-gradient(to bottom, rgba(233, 238, 241, 0), var(--snow)); z-index: -1; pointer-events: none; }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(340px, 440px); gap: clamp(32px, 5vw, 72px); align-items: center; }
-.word { font: 200 clamp(120px, 18vw, 272px)/.88 var(--f-disp); letter-spacing: -.035em; color: var(--ink); margin-left: -.04em; }
-.word { overflow-wrap: anywhere; }
-.word[data-len="l"] { font-size: clamp(72px, 11vw, 168px); }
-.word[data-len="xl"] { font-size: clamp(52px, 7vw, 104px); line-height: .95; }
+.word { margin: 0; line-height: 0; }
+.hero-logo { display: block; width: min(100%, 620px); height: auto; }
+/* мягкий светлый фон под логотипом и подписью: узор шкуры не спорит с тонкими буквами HOTEL */
+.hero-title { position: relative; }
+.hero-title::before { content: ""; position: absolute; inset: -44px -20px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(233, 238, 241, .92) 60%, rgba(233, 238, 241, 0)); }
 .tagline { margin-top: 22px; font: 300 clamp(21px, 2.3vw, 31px)/1.3 var(--f-disp); color: var(--ink-2); max-width: 19em; }
 .tagline:empty { display: none; }
 
@@ -178,9 +180,7 @@ a { color: inherit; text-underline-offset: 3px; }
   :root { --gutter: 20px; }
   .links, .tel { display: none; }
   .top { padding-top: 14px; padding-bottom: 14px; }
-  .word { font-size: clamp(120px, 38vw, 190px); }
-  .word[data-len="l"] { font-size: clamp(64px, 20vw, 110px); }
-  .word[data-len="xl"] { font-size: clamp(48px, 13vw, 76px); }
+  .hero-logo { width: min(100%, 340px); }
   .book { padding: 20px 18px; border-radius: 16px; }
   .room { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 24px 0; }
   .room-media { aspect-ratio: 16 / 9; }
@@ -198,6 +198,7 @@ html.lb-open { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .nf-page { min-height: 100svh; display: grid; place-items: center; padding: 40px var(--gutter); background: var(--snow) url("/assets/coat.svg") center / cover no-repeat; }
 .nf-box { background: var(--card); border-radius: 18px; padding: 36px 32px; max-width: 460px; box-shadow: 0 0 0 1px rgba(29, 43, 54, .06), 0 28px 60px -24px rgba(29, 43, 54, .35); }
+.nf-logo { display: block; width: 190px; height: auto; margin-bottom: 20px; }
 .nf-code { font: 200 96px/1 var(--f-disp); color: var(--glacier); }
 .nf-box h1 { font: 500 28px/1.2 var(--f-disp); margin: 6px 0 10px; }
 .nf-box p + p { margin-top: 8px; }

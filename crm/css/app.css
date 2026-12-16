@@ -65,7 +65,7 @@ a { color: var(--glacier); }
   background: var(--ink); color: #DCE5EA; display: flex; flex-direction: column; padding: 18px 12px 14px;
 }
 .brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px 18px; color: #fff; text-decoration: none; }
-.brand .mark { color: var(--lamp); }
+.brand .mark { display: block; flex: none; }
 .brand b { font: 300 26px/1 var(--f-disp); letter-spacing: .01em; }
 .brand small { display: block; font-size: 11px; color: #9FB1BD; margin-top: 2px; letter-spacing: .02em; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
@@ -288,9 +288,7 @@ dialog.modal::backdrop { background: rgba(21, 33, 42, .5); }
 /* ---------- вход и первый запуск ---------- */
 .gate { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: var(--snow); }
 .gate-card { width: min(400px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 24px 22px; }
-.gate-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; color: var(--ink); }
-.gate-brand .mark { color: var(--ink); }
-.gate-brand b { font: 300 34px/1 var(--f-disp); }
+.gate-logo { display: block; width: 210px; max-width: 80%; height: auto; margin: 0 0 14px; }
 .gate-sub { color: var(--ink-2); margin-bottom: 20px; }
 .gate h1 { font: 500 20px/1.25 var(--f-disp); margin-bottom: 6px; }
 .demo-box { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 13.5px; color: var(--ink-2); }

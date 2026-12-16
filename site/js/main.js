@@ -1,7 +1,7 @@
 // Сайт отеля: обновление данных из базы, форма заявки, просмотр фото, нижняя панель на телефоне.
 import { CONFIG } from './config.js';
 import { T } from './i18n.js';
-import { SLOTS, normalize, html, str, sig, formatRange, jsonLd, nameSize } from './render.js';
+import { SLOTS, normalize, html, str, sig, formatRange, jsonLd } from './render.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -46,7 +46,6 @@ function paint(site) {
       el.innerHTML = out;
     }
     if (el.dataset.slot === 'contacts') el.hidden = !out;
-    if (el.dataset.slot === 'name') el.dataset.len = nameSize(site.hotel.name);
     el.dataset.sig = s;
   }
   const ld = $('#ld');

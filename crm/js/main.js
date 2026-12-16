@@ -33,7 +33,7 @@ async function boot() {
 function gate(inner) {
   setHtml(app, html`<div class="gate"><div class="gate-card">${inner}</div></div>`);
 }
-const brandBlock = (sub) => html`<div class="gate-brand">${mark(38)}<b>Irbis</b></div><p class="gate-sub">${sub}</p>`;
+const brandBlock = (sub) => html`<img class="gate-logo" src="icons/logo.png" width="720" height="300" alt="Irbis Hotel"><p class="gate-sub">${sub}</p>`;
 
 const DEMO_USERS = [['owner@demo.irbis', 'Владелец'], ['manager@demo.irbis', 'Управляющий'], ['front@demo.irbis', 'Администратор'], ['maid@demo.irbis', 'Горничная'], ['repair@demo.irbis', 'Техник']];
 
@@ -165,7 +165,7 @@ function buildShell() {
   setHtml(app, html`
     <div class="app">
       <aside class="side">
-        <a class="brand" href="#/">${mark(30)}<span><b>Irbis</b><small>CRM отеля</small></span></a>
+        <a class="brand" href="#/">${mark(34)}<span><b>Irbis</b><small>CRM отеля</small></span></a>
         <nav class="nav" aria-label="Разделы">
           ${groups.map((g, i) => html`${i ? html`<hr>` : ''}${g.map((n) => navLink(n))}`)}
         </nav>

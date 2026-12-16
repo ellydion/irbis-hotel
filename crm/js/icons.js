@@ -45,7 +45,7 @@ export function icon(name, size = 20) {
   return raw(`<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`);
 }
 
-// знак-розетка: кольцо из пяти пятен, как у снежного барса (генерируется tools/make_brand.py)
+// знак отеля — золотая буква B с барсом (icons/mark.png; файлы делает tools/make_logo_assets.py)
 export function mark(size = 28) {
-  return raw(`<svg class="mark" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M28.01 9.35A23 23 0 0 1 37.56 9.68" stroke-width="11"/><path d="M50.20 18.77A22.5 22.5 0 0 1 54.16 35.91" stroke-width="12"/><path d="M47.11 50.00A23.5 23.5 0 0 1 37.69 54.80" stroke-width="10.5"/><path d="M22.14 52.22A22.5 22.5 0 0 1 11.45 41.15" stroke-width="11.5"/><path d="M9.89 25.66A23 23 0 0 1 14.38 17.22" stroke-width="10"/></svg>`);
+  return raw(`<img class="mark" src="icons/mark.png" width="${size}" height="${size}" alt="" decoding="async">`);
 }
